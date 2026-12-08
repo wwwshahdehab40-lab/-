@@ -1,0 +1,3096 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كيف نتعلم | منصة تعليمية ميسّرة لصعوبات التعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       CSS Variables & Eye-Friendly Themes
+    ========================================================= */
+    :root {
+      --font-main: 'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-scale: 1.05;
+      --letter-spacing: 0px;
+      --line-height: 1.85;
+
+      /* Default Warm Cream Theme */
+      --bg-page: #FDF8EE;
+      --bg-card: #FFFDF8;
+      --bg-soft: #F4EAD5;
+      --bg-hover: #EFE1C4;
+      --border-color: #E2D3B3;
+      --text-main: #2A2D3E;
+      --text-muted: #5C6175;
+      --primary: #257885;
+      --primary-hover: #1D616C;
+      --primary-light: #E1F2F4;
+      --accent: #D9822B;
+      --accent-light: #FDF0E0;
+      --success: #2F855A;
+      --success-bg: #E6F6EE;
+      --gentle-warn: #B86B1B;
+      --gentle-warn-bg: #FDF2E4;
+      --shadow-sm: 0 3px 10px rgba(42, 45, 62, 0.06);
+      --shadow-md: 0 8px 24px rgba(42, 45, 62, 0.09);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    body[data-theme="blue"] {
+      --bg-page: #EEF5FB;
+      --bg-card: #F9FCFF;
+      --bg-soft: #DCEAF7;
+      --bg-hover: #CEE1F4;
+      --border-color: #BFD6EC;
+      --text-main: #1E2D3D;
+      --text-muted: #4E647B;
+      --primary: #27649C;
+      --primary-hover: #1E4F7D;
+      --primary-light: #E2EFFB;
+      --accent: #D17D2A;
+      --accent-light: #FDF0E2;
+      --success: #2B7A5B;
+      --success-bg: #E3F5ED;
+      --gentle-warn: #B2651C;
+      --gentle-warn-bg: #FCF0E1;
+    }
+
+    body[data-theme="green"] {
+      --bg-page: #EFF7F1;
+      --bg-card: #F9FDFA;
+      --bg-soft: #DCEEE1;
+      --bg-hover: #CCE4D3;
+      --border-color: #BEDBC6;
+      --text-main: #1F3227;
+      --text-muted: #4B6556;
+      --primary: #2C7A58;
+      --primary-hover: #215F44;
+      --primary-light: #E1F3EA;
+      --accent: #C97D28;
+      --accent-light: #FCF0E0;
+      --success: #23704D;
+      --success-bg: #DDF3E8;
+      --gentle-warn: #AA631A;
+      --gentle-warn-bg: #FBF0E2;
+    }
+
+    body[data-theme="contrast"] {
+      --bg-page: #161E27;
+      --bg-card: #202B38;
+      --bg-soft: #2A3746;
+      --bg-hover: #334355;
+      --border-color: #465A70;
+      --text-main: #FFF7E6;
+      --text-muted: #CBD6E2;
+      --primary: #4FD1E3;
+      --primary-hover: #35BBD0;
+      --primary-light: #1C3D49;
+      --accent: #FFB946;
+      --accent-light: #44341C;
+      --success: #5EEAD4;
+      --success-bg: #183E3A;
+      --gentle-warn: #FFC266;
+      --gentle-warn-bg: #453319;
+      --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      letter-spacing: var(--letter-spacing);
+      line-height: var(--line-height);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* =========================================================
+       Header & Role Switcher
+    ========================================================= */
+    .top-header {
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .role-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 6px;
+      border-radius: 16px;
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      min-height: 44px;
+    }
+
+    .role-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    body[data-theme="contrast"] .role-btn.active {
+      color: #102027;
+    }
+
+    .student-switcher-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 6px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .student-switcher-wrap label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .student-switcher {
+      border: none;
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       Accessibility Toolbar
+    ========================================================= */
+    .a11y-bar {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 18px;
+    }
+
+    .a11y-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .a11y-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .a11y-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .a11y-btn {
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .a11y-btn:hover {
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .a11y-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    body[data-theme="contrast"] .a11y-btn.active {
+      color: #102027;
+    }
+
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    /* =========================================================
+       Main Container & Common Components
+    ========================================================= */
+    .main-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .card-soft {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    body[data-theme="contrast"] .btn-primary {
+      color: #102027;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    body[data-theme="contrast"] .btn-accent {
+      color: #1B1508;
+    }
+
+    .btn-soft {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 2px solid var(--border-color);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--bg-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    body[data-theme="contrast"] .btn-success {
+      color: #0D2622;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+    }
+
+    .btn-speak {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-speak:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    body[data-theme="contrast"] .btn-speak:hover {
+      color: #102027;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .badge-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-warn {
+      background: var(--gentle-warn-bg);
+      color: var(--gentle-warn);
+    }
+
+    .badge-primary {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid var(--border-color);
+      border-radius: 12px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    textarea.form-control {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    /* =========================================================
+       Student View Styles
+    ========================================================= */
+    .student-hero {
+      background: linear-gradient(135deg, var(--primary-light), var(--bg-card));
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-greeting {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .stars-pill {
+      background: var(--accent-light);
+      border: 2px solid var(--accent);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 18px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      background: var(--bg-card);
+      padding: 10px;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border-color);
+    }
+
+    .student-nav-btn {
+      flex: 1;
+      min-width: 210px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .student-nav-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .student-nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    body[data-theme="contrast"] .student-nav-btn.active {
+      color: #102027;
+    }
+
+    .progress-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .progress-track {
+      height: 22px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      margin: 12px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .progress-split {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+
+    .lesson-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+
+    .lesson-icon-box {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      flex-shrink: 0;
+    }
+
+    .media-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .media-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .media-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .media-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-video-link {
+      background: #D93025;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-video-link:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-game-link {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn-game-link:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .lesson-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      background: var(--bg-card);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+    }
+
+    .step-pill {
+      flex: 1;
+      min-width: 130px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      transition: all 0.2s;
+    }
+
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    body[data-theme="contrast"] .step-pill.active {
+      color: #102027;
+    }
+
+    .step-pill.done {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .explain-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .explain-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .explain-text-box {
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      border: 2px solid var(--border-color);
+    }
+
+    .explain-text-box h3 {
+      margin-top: 0;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .explain-text-box p {
+      font-size: 1.15rem;
+      margin-bottom: 18px;
+    }
+
+    .visual-demo-box {
+      background: var(--bg-page);
+      border: 2px dashed var(--primary);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .demo-caption {
+      background: var(--primary-light);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* =========================================================
+       Interactive Activities
+    ========================================================= */
+    .activity-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .feedback-banner {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .feedback-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 2px solid var(--success);
+    }
+
+    .feedback-gentle {
+      background: var(--gentle-warn-bg);
+      color: var(--gentle-warn);
+      border: 2px solid var(--gentle-warn);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .matching-wrapper {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      margin: 18px 0;
+    }
+
+    @media (max-width: 600px) {
+      .matching-wrapper {
+        gap: 18px;
+      }
+    }
+
+    .matching-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 2;
+    }
+
+    .match-card {
+      background: var(--bg-page);
+      border: 3px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+      text-align: right;
+      color: var(--text-main);
+    }
+
+    .match-card:hover:not(.matched) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .match-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      transform: scale(1.02);
+    }
+
+    .match-card.matched {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      cursor: default;
+    }
+
+    .match-svg-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .dnd-bank {
+      background: var(--bg-soft);
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      min-height: 82px;
+      margin-bottom: 20px;
+    }
+
+    .drag-pill {
+      background: var(--bg-card);
+      border: 3px solid var(--primary);
+      color: var(--text-main);
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 50px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .drag-pill:hover {
+      background: var(--primary-light);
+    }
+
+    .drag-pill.selected-pill {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      transform: scale(1.05);
+    }
+
+    .drop-zones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .drop-zone {
+      background: var(--bg-page);
+      border: 3px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .drop-zone.hover-zone {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      transform: scale(1.01);
+    }
+
+    .drop-zone-title {
+      font-weight: 800;
+      font-size: 1.08rem;
+      text-align: center;
+      padding: 8px 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 12px;
+    }
+
+    .dropped-items-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .dropped-chip {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 2px solid var(--success);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 14px;
+      max-width: 680px;
+      margin: 18px auto;
+    }
+
+    .memory-card {
+      height: 120px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--border-color);
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    body[data-theme="contrast"] .memory-card {
+      color: #102027;
+    }
+
+    .memory-card.flipped {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    .memory-card.matched {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success);
+      cursor: default;
+    }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .spot-btn {
+      background: var(--bg-page);
+      border: 3px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-height: 110px;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .spot-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .spot-btn.spot-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .spot-btn.spot-try {
+      background: var(--gentle-warn-bg);
+      border-color: var(--gentle-warn);
+      color: var(--gentle-warn);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .quiz-option-btn {
+      background: var(--bg-page);
+      border: 3px solid var(--border-color);
+      color: var(--text-main);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      transition: all 0.2s;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .quiz-option-btn.opt-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .quiz-option-btn.opt-wrong {
+      background: var(--gentle-warn-bg);
+      border-color: var(--gentle-warn);
+      color: var(--gentle-warn);
+    }
+
+    .certificate-frame {
+      background: linear-gradient(135deg, #FFFDF5, #F8EED8);
+      color: #2A2D3E;
+      border: 10px double #C89B3C;
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-md);
+      max-width: 780px;
+      margin: 20px auto;
+    }
+
+    .certificate-frame.cert-blue {
+      background: linear-gradient(135deg, #F8FCFF, #E1EFFB);
+      border-color: #27649C;
+    }
+
+    .certificate-frame.cert-green {
+      background: linear-gradient(135deg, #F8FCF9, #DFF2E6);
+      border-color: #2C7A58;
+    }
+
+    /* =========================================================
+       Staff Login & Supervisor Cards
+    ========================================================= */
+    .staff-login-box {
+      max-width: 720px;
+      margin: 10px auto;
+    }
+
+    .staff-role-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .staff-card {
+      background: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* =========================================================
+       Parent & Teacher Sub-tabs, Tables & Chat
+    ========================================================= */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .sub-tab-btn {
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    body[data-theme="contrast"] .sub-tab-btn.active {
+      color: #102027;
+    }
+
+    .message-thread {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .msg-bubble {
+      padding: 12px 15px;
+      border-radius: 14px;
+      max-width: 85%;
+    }
+
+    .msg-parent {
+      background: var(--primary-light);
+      align-self: flex-start;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-teacher {
+      background: var(--accent-light);
+      align-self: flex-end;
+      border-bottom-left-radius: 4px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .data-table th, .data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: right;
+    }
+
+    .data-table th {
+      background: var(--bg-soft);
+      font-weight: 800;
+    }
+
+    /* =========================================================
+       Floating Audio Bar & Toast Notification
+    ========================================================= */
+    .speech-status-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 900;
+      font-weight: 700;
+    }
+
+    .speech-status-bar.visible {
+      display: flex;
+    }
+
+    body[data-theme="contrast"] .speech-status-bar {
+      color: #102027;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text-main);
+      color: var(--bg-page);
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      z-index: 950;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(15px);
+      transition: all 0.25s ease;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printable-certificate, #printable-certificate * {
+        visibility: visible !important;
+      }
+      #printable-certificate {
+        position: fixed;
+        inset: 0;
+        margin: auto !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="cream">
+
+  <!-- =========================================================
+       Top Header
+  ========================================================= -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🌟</div>
+        <div>
+          <h1 class="brand-title">كيف نتعلم</h1>
+          <p class="brand-sub">منصة تعليمية ميسّرة لصعوبات التعلم</p>
+        </div>
+      </div>
+
+      <nav class="role-tabs" aria-label="اختيار الدور">
+        <button type="button" class="role-btn active" data-role="student" onclick="switchRole('student')">
+          <span>🎒</span><span>الطالب</span>
+        </button>
+        <button type="button" class="role-btn" data-role="parent" onclick="switchRole('parent')">
+          <span>👨‍👩‍👧</span><span>ولي الأمر</span>
+        </button>
+        <button type="button" class="role-btn" data-role="teacher" onclick="switchRole('teacher')">
+          <span>👩‍🏫</span><span>المعلمون والمشرفون</span>
+        </button>
+      </nav>
+
+      <div class="student-switcher-wrap">
+        <label for="global-student-select">ملف التعلم:</label>
+        <select id="global-student-select" class="student-switcher" onchange="switchStudent(this.value)"></select>
+      </div>
+    </div>
+
+    <!-- Accessibility Toolbar -->
+    <div class="a11y-bar" aria-label="أدوات إتاحة الوصول والراحة البصرية">
+      <div class="a11y-inner">
+        <div class="a11y-group">
+          <span class="a11y-label">لون الخلفية:</span>
+          <button type="button" class="a11y-btn active" data-theme-btn="cream" onclick="setTheme('cream')">
+            <span class="theme-dot" style="background:#FDF8EE;"></span><span>كريمي دافئ</span>
+          </button>
+          <button type="button" class="a11y-btn" data-theme-btn="blue" onclick="setTheme('blue')">
+            <span class="theme-dot" style="background:#DCEAF7;"></span><span>أزرق هادئ</span>
+          </button>
+          <button type="button" class="a11y-btn" data-theme-btn="green" onclick="setTheme('green')">
+            <span class="theme-dot" style="background:#DCEEE1;"></span><span>أخضر مريح</span>
+          </button>
+          <button type="button" class="a11y-btn" data-theme-btn="contrast" onclick="setTheme('contrast')">
+            <span class="theme-dot" style="background:#161E27;"></span><span>تباين عالٍ</span>
+          </button>
+        </div>
+
+        <div class="a11y-group">
+          <span class="a11y-label">الخط:</span>
+          <button type="button" class="a11y-btn" onclick="changeFontScale(-0.08)" title="تصغير الخط">A-</button>
+          <button type="button" class="a11y-btn" onclick="changeFontScale(0.08)" title="تكبير الخط">A+</button>
+          <button type="button" class="a11y-btn" id="spacing-btn" onclick="toggleLetterSpacing()">تباعد الحروف</button>
+          <button type="button" class="a11y-btn" id="dyslexic-btn" onclick="toggleDyslexicFont()">خط واضح للقراءة</button>
+          <button type="button" class="a11y-btn" id="auto-read-btn" onclick="toggleAutoRead()">🔊 قراءة تلقائية: إيقاف</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-root" class="main-container"></main>
+
+  <!-- Floating Speech Status Bar -->
+  <div id="speech-bar" class="speech-status-bar" role="status" aria-live="polite">
+    <span>🔊 جاري القراءة الصوتية...</span>
+    <button type="button" class="btn btn-soft btn-sm" onclick="stopSpeech()">إيقاف</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================
+       1. Staff Directory with Passwords (المعلمون والمشرفون)
+    ========================================================= */
+    const STAFF_MEMBERS = [
+      {
+        id: 'saeed_alaasar',
+        name: 'أ.د سعيد الأعصر',
+        roleTitle: 'أستاذ دكتور مشرف',
+        category: 'supervisor',
+        password: '101',
+        specialty: 'الإشراف الأكاديمي والتطوير التربوي'
+      },
+      {
+        id: 'ahmed_elattar',
+        name: 'أ.م.د أحمد العطار',
+        roleTitle: 'أستاذ مساعد مشرف',
+        category: 'supervisor',
+        password: '202',
+        specialty: 'الإشراف العلمي وتصميم المحتوى الرقمي'
+      },
+      {
+        id: 'samar_tahoun',
+        name: 'د. سمر طاحون',
+        roleTitle: 'دكتور مشرف',
+        category: 'supervisor',
+        password: '303',
+        specialty: 'الإشراف التخصصي لذوي صعوبات التعلم'
+      },
+      {
+        id: 'shahd_ehab',
+        name: 'أ. شهد إيهاب شحاته',
+        roleTitle: 'معلم ومطور المنصة',
+        category: 'lead',
+        password: '404',
+        specialty: 'إعداد الدروس، الألعاب، وتطوير المنصة'
+      },
+      {
+        id: 'salma_atef',
+        name: 'أ. سلمى عاطف إبراهيم',
+        roleTitle: 'معلم',
+        category: 'teacher',
+        password: '505',
+        specialty: 'المتابعة التعليمية وتيسير المفاهيم'
+      },
+      {
+        id: 'shrouk_ahmed',
+        name: 'أ. شروق أحمد سعيد',
+        roleTitle: 'معلم',
+        category: 'teacher',
+        password: '606',
+        specialty: 'الأنشطة التفاعلية والدعم الفردي'
+      },
+      {
+        id: 'shahd_ragab',
+        name: 'أ. شهد رجب محمد',
+        roleTitle: 'معلم',
+        category: 'teacher',
+        password: '707',
+        specialty: 'التقييم المبسط والتواصل مع الأسرة'
+      }
+    ];
+
+    /* =========================================================
+       2. Curriculum Data (العروض التقديمية + الفيديوهات + الألعاب)
+    ========================================================= */
+    const LESSONS_DATA = [
+      {
+        id: 'living-nonliving',
+        number: 'الدرس الأول',
+        title: 'حي أم غير حي',
+        icon: '🌱',
+        summary: 'نتعرّف الفرق بين الكائن الحي الذي ينمو ويتغذى ويتنفس، والشيء غير الحي الذي لا ينمو ولا يحتاج غذاءً.',
+        videoUrl: 'https://youtu.be/ZYo7ZH5P_Cg?feature=shared',
+        videoLabel: 'فيديو الدرس الأول (حي أم غير حي)',
+        gameUrl: 'https://canva.link/l7ex7qilbbn1b04',
+        gameLabel: 'لعبة حي أم غير حي',
+        slides: [
+          {
+            title: 'عرض تقديمي: ما معنى كائن حي؟',
+            text: 'الكائن الحي مثل الإنسان والحيوان والنبات: يكبر وينمو، يحتاج إلى ماء وهواء وغذاء، ويتحرك أو يستجيب للبيئة.',
+            visualIcon: '🐶🌿',
+            caption: 'القطة والنبات كائنات حية لأنهما ينموان ويحتاجان للغذاء والماء'
+          },
+          {
+            title: 'عرض تقديمي: ما معنى شيء غير حي؟',
+            text: 'الشيء غير الحي مثل الكرة والكتاب والحجر: لا يأكل ولا يشرب ولا يكبر ولا يتنفس.',
+            visualIcon: '⚽🪨',
+            caption: 'الكرة والحجر أشياء غير حية لا تنمو ولا تحتاج طعامًا'
+          },
+          {
+            title: 'عرض تقديمي: كيف نفرّق بسهولة؟',
+            text: 'نسأل أنفسنا: هل ينمو؟ هل يحتاج ماءً وغذاءً؟ إذا كانت الإجابة نعم فهو كائن حي، وإذا كانت لا فهو غير حي.',
+            visualIcon: '❓🔍',
+            caption: 'سؤال بسيط يساعدنا على التمييز بين الحي وغير الحي'
+          }
+        ],
+        matchingPairs: [
+          { id: 'm1', left: '🌱 نبات أخضر', right: 'كائن حي ينمو بالماء والشمس' },
+          { id: 'm2', left: '⚽ كرة قدم', right: 'شيء غير حي لا يكبر' },
+          { id: 'm3', left: '🐦 عصفور', right: 'كائن حي يطير ويتغذى' }
+        ],
+        classify: {
+          prompt: 'اسحب أو اختر كل بطاقة وضعها في المكان الصحيح: كائن حي أم غير حي؟',
+          zones: [
+            { id: 'living', title: '🌱 كائن حي' },
+            { id: 'nonliving', title: '🪨 شيء غير حي' }
+          ],
+          items: [
+            { id: 'c1', label: '🐱 قطة', zone: 'living' },
+            { id: 'c2', label: '📚 كتاب', zone: 'nonliving' },
+            { id: 'c3', label: '🌳 شجرة', zone: 'living' },
+            { id: 'c4', label: '🚗 سيارة', zone: 'nonliving' }
+          ]
+        },
+        spot: {
+          prompt: 'اضغط على الكائن الحي الذي ينمو ويحتاج إلى غذاء:',
+          options: [
+            { id: 's1', label: '🎈 بالون', icon: '🎈', correct: false },
+            { id: 's2', label: '🐇 أرنب', icon: '🐇', correct: true },
+            { id: 's3', label: '🪑 كرسي', icon: '🪑', correct: false },
+            { id: 's4', label: '🥄 ملعقة', icon: '🥄', correct: false }
+          ]
+        },
+        quiz: [
+          {
+            q: 'أي مما يلي يُعدّ كائنًا حيًا؟',
+            options: ['العصفور', 'الحجر', 'القلم'],
+            correctIndex: 0,
+            hint: 'فكّر: من الذي يأكل ويتنفس ويكبر؟'
+          },
+          {
+            q: 'اللعبة البلاستيكية تُعدّ من:',
+            options: ['الكائنات الحية', 'الأشياء غير الحية', 'الحيوانات'],
+            correctIndex: 1,
+            hint: 'اللعبة لا تنمو ولا تحتاج إلى طعام أو ماء.'
+          }
+        ]
+      },
+      {
+        id: 'plant-parts',
+        number: 'الدرس الثاني',
+        title: 'أجزاء النبات',
+        icon: '🌻',
+        summary: 'نتعرّف أجزاء النبات الأساسية: الجذور، الساق، الأوراق، والزهرة أو الثمرة، وكيف يساعد كل جزء النبات.',
+        videoUrl: 'https://youtu.be/L6CmlOBxMu4?feature=shared',
+        videoLabel: 'فيديو الدرس الثاني (أجزاء النبات)',
+        gameUrl: 'https://view.genially.com/6b0d8aebc4acdc817f849f6b',
+        gameLabel: 'لعبة أجزاء النبات',
+        slides: [
+          {
+            title: 'عرض تقديمي: الجذور والساق',
+            text: 'الجذور توجد تحت التربة وتثبّت النبات وتمتص الماء، والساق يحمل الأوراق والزهور وينقل الماء للأعلى.',
+            visualIcon: '🌾🪵',
+            caption: 'الجذور تمتص الماء من التربة والساق يرفعها للأعلى'
+          },
+          {
+            title: 'عرض تقديمي: الأوراق والأزهار',
+            text: 'الأوراق تصنع الغذاء للنبات بمساعدة ضوء الشمس، والزهرة تعطي شكلًا جميلًا وتنتج البذور والثمار.',
+            visualIcon: '🍃🌸',
+            caption: 'الأوراق تصنع الغذاء والزهرة تمنح الجمال والثمار'
+          }
+        ],
+        matchingPairs: [
+          { id: 'p1', left: '🌱 الجذور', right: 'تثبت النبات وتمتص الماء' },
+          { id: 'p2', left: '🌿 الساق', right: 'يحمل الأوراق وينقل الماء' },
+          { id: 'p3', left: '🍃 الأوراق', right: 'تصنع الغذاء للنبات' }
+        ],
+        classify: {
+          prompt: 'صنّف أجزاء النبات حسب مكانها أو وظيفتها في العرض التقديمي:',
+          zones: [
+            { id: 'under_stem', title: '⬇️ تحت الأرض والساق' },
+            { id: 'top_parts', title: '⬆️ الأوراق والزهرة' }
+          ],
+          items: [
+            { id: 'pl1', label: '🌱 الجذور', zone: 'under_stem' },
+            { id: 'pl2', label: '🌿 الساق', zone: 'under_stem' },
+            { id: 'pl3', label: '🍃 الأوراق', zone: 'top_parts' },
+            { id: 'pl4', label: '🌸 الزهرة', zone: 'top_parts' }
+          ]
+        },
+        spot: {
+          prompt: 'اضغط على الجزء الذي يصنع الغذاء للنبات عادةً:',
+          options: [
+            { id: 'sp1', label: '🍃 الورقة', icon: '🍃', correct: true },
+            { id: 'sp2', label: '🪨 الصخرة', icon: '🪨', correct: false },
+            { id: 'sp3', label: '⚽ الكرة', icon: '⚽', correct: false },
+            { id: 'sp4', label: '⌚ الساعة', icon: '⌚', correct: false }
+          ]
+        },
+        quiz: [
+          {
+            q: 'ما الجزء الذي يثبت النبات في التربة ويمتص الماء؟',
+            options: ['الجذور', 'الزهرة', 'الثمرة'],
+            correctIndex: 0,
+            hint: 'يكون أسفل التربة ويمتص الماء.'
+          },
+          {
+            q: 'أي جزء يساعد في صنع غذاء النبات؟',
+            options: ['الأوراق', 'الحذاء', 'النافذة'],
+            correctIndex: 0,
+            hint: 'تلتقط ضوء الشمس والهواء.'
+          }
+        ]
+      },
+      {
+        id: 'five-senses',
+        number: 'الدرس الثالث',
+        title: 'الحواس الخمس',
+        icon: '👁️',
+        summary: 'نتعرّف الحواس الخمس: البصر بالعين، السمع بالأذن، الشم بالأنف، التذوق باللسان، واللمس بالجلد واليد.',
+        videoUrl: 'https://youtube.com/watch?v=4cjOZo5JBc8&feature=shared',
+        videoLabel: 'فيديو الدرس الثالث (الحواس الخمس)',
+        gameUrl: 'https://wordwall.net/resource/125104380?wwmethod=link&wwref=vdzmyfd0pcfmcs5shmsu',
+        gameLabel: 'لعبة الحواس الخمس',
+        slides: [
+          {
+            title: 'عرض تقديمي: البصر والسمع',
+            text: 'نرى الألوان والأشكال بالعين (حاسة البصر)، ونسمع الأصوات والموسيقى بالأذن (حاسة السمع).',
+            visualIcon: '👁️👂',
+            caption: 'العين للبصر والأذن للسمع'
+          },
+          {
+            title: 'عرض تقديمي: الشم والتذوق واللمس',
+            text: 'نشم الروائح بالأنف، ونتذوق الطعوم باللسان، ونشعر بالناعم والخشن والساخن والبارد باللمس.',
+            visualIcon: '👃👅✋',
+            caption: 'الأنف للشم، اللسان للتذوق، واليد للمس'
+          }
+        ],
+        matchingPairs: [
+          { id: 's1', left: '👁️ العين', right: 'حاسة البصر ورؤية الألوان' },
+          { id: 's2', left: '👂 الأذن', right: 'حاسة السمع وسماع الأصوات' },
+          { id: 's3', left: '👃 الأنف', right: 'حاسة الشم وتمييز الروائح' }
+        ],
+        classify: {
+          prompt: 'اختر الحاسة المناسبة لكل تجربة:',
+          zones: [
+            { id: 'sight_sound', title: '👀👁️👂 بصر وسمع' },
+            { id: 'smell_taste_touch', title: '👃👅✋ شم وتذوق ولمس' }
+          ],
+          items: [
+            { id: 'fs1', label: '🌈 رؤية قوس قزح', zone: 'sight_sound' },
+            { id: 'fs2', label: '🎵 سماع صوت العصفور', zone: 'sight_sound' },
+            { id: 'fs3', label: '🌹 شم رائحة الورد', zone: 'smell_taste_touch' },
+            { id: 'fs4', label: '🍦 تذوق المثلجات', zone: 'smell_taste_touch' }
+          ]
+        },
+        spot: {
+          prompt: 'اضغط على العضو المسؤول عن حاسة التذوق:',
+          options: [
+            { id: 'sn1', label: '👅 اللسان', icon: '👅', correct: true },
+            { id: 'sn2', label: '🦶 القدم', icon: '🦶', correct: false },
+            { id: 'sn3', label: '🦷 السن', icon: '🦷', correct: false },
+            { id: 'sn4', label: '💇 الشعر', icon: '💇', correct: false }
+          ]
+        },
+        quiz: [
+          {
+            q: 'بأي حاسة نميّز صوت الجرس؟',
+            options: ['حاسة السمع', 'حاسة التذوق', 'حاسة الشم'],
+            correctIndex: 0,
+            hint: 'نستخدم الأذن لسماع الأصوات.'
+          },
+          {
+            q: 'بأي حاسة نعرف أن الثلج بارد؟',
+            options: ['حاسة اللمس', 'حاسة البصر', 'حاسة السمع'],
+            correctIndex: 0,
+            hint: 'نشعر بالبرودة أو الحرارة عند اللمس.'
+          }
+        ]
+      },
+      {
+        id: 'water-air',
+        number: 'الدرس الرابع',
+        title: 'ماء وهواء',
+        icon: '💧',
+        summary: 'نتعرّف أهمية الماء والهواء في حياتنا؛ فالماء سائل ضروري للحياة والهواء يحيط بنا ونتنفسه.',
+        videoUrl: 'https://youtu.be/4xrObeazPak?feature=shared',
+        videoLabel: 'فيديو ماء وهواء',
+        gameUrl: 'https://canva.link/l7ex7qilbbn1b04',
+        gameLabel: 'لعبة ماء وهواء',
+        slides: [
+          {
+            title: 'عرض تقديمي: أهمية الماء',
+            text: 'الماء مهم جدًا لنشرب وننظف ونروي الزرع، ويجب أن نحافظ عليه ولا نُهدره.',
+            visualIcon: '💧🚿',
+            caption: 'الماء نعمة كبيرة نحافظ عليها ولا نسرف فيها'
+          },
+          {
+            title: 'عرض تقديمي: أهمية الهواء',
+            text: 'الهواء موجود من حولنا ولا نراه بالعين، نتنفسه لنعيش ويحرّك أوراق الشجر والطائرات الورقية.',
+            visualIcon: '🌬️🪁',
+            caption: 'الهواء حولنا نتنفسه ويحرّك الأشياء الخفيفة'
+          }
+        ],
+        matchingPairs: [
+          { id: 'w1', left: '💧 كوب ماء', right: 'نشربه ونروي به النباتات' },
+          { id: 'w2', left: '🌬️ نسيم الهواء', right: 'نتنفسه ويحرّك أوراق الشجر' },
+          { id: 'w3', left: '🚰 إغلاق الصنبور', right: 'الحفاظ على الماء من الهدر' }
+        ],
+        classify: {
+          prompt: 'صنّف العبارات أو الصور بين الماء والهواء:',
+          zones: [
+            { id: 'water_zone', title: '💧 متعلق بالماء' },
+            { id: 'air_zone', title: '🌬️ متعلق بالهواء' }
+          ],
+          items: [
+            { id: 'wa1', label: '🚿 ريّ النباتات', zone: 'water_zone' },
+            { id: 'wa2', label: '🏊 السباحة والشرب', zone: 'water_zone' },
+            { id: 'wa3', label: '🎈 نفخ البالون', zone: 'air_zone' },
+            { id: 'wa4', label: '🪁 تطيير الطائرة الورقية', zone: 'air_zone' }
+          ]
+        },
+        spot: {
+          prompt: 'اضغط على السلوك الصحيح للحفاظ على الماء:',
+          options: [
+            { id: 'wo1', label: '🚰 غلق الصنبور بعد الاستخدام', icon: '🚰', correct: true },
+            { id: 'wo2', label: '🌊 ترك الماء مفتوحًا بلا فائدة', icon: '🌊', correct: false },
+            { id: 'wo3', label: '🗑️ رمي المخلفات في الماء', icon: '🗑️', correct: false },
+            { id: 'wo4', label: '🔥 إشعال النار', icon: '🔥', correct: false }
+          ]
+        },
+        quiz: [
+          {
+            q: 'لماذا نحتاج إلى الهواء كل يوم؟',
+            options: ['لنتنفس ونعيش', 'لنأكله في طبق', 'لنلبسه في القدم'],
+            correctIndex: 0,
+            hint: 'نأخذه مع كل شهيق وزفير.'
+          },
+          {
+            q: 'ما التصرف الصحيح تجاه الماء؟',
+            options: ['المحافظة عليه وعدم إهداره', 'تركه ينسكب دون حاجة', 'تلويثه'],
+            correctIndex: 0,
+            hint: 'نحافظ على الماء لأنه ضروري للحياة.'
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================
+       3. Application State & Persistence
+    ========================================================= */
+    const STORAGE_KEY = 'kayfa_nataalam_platform_v3';
+
+    function getDefaultState() {
+      return {
+        role: 'student',
+        activeStudentId: 'profile_1',
+        studentTab: 'lessons', // 'lessons' | 'media'
+        activeStaffId: null,
+        staffSubTab: 'overview', // 'overview' | 'staff_dir' | 'messages'
+        parentSubTab: 'progress', // 'progress' | 'messages' | 'settings'
+        a11y: {
+          theme: 'cream',
+          fontScale: 1.05,
+          letterSpacing: false,
+          dyslexicFont: false,
+          autoRead: false
+        },
+        students: {
+          profile_1: {
+            id: 'profile_1',
+            label: 'المسار الأول',
+            avatar: '🦁',
+            stars: 18,
+            completedLessons: ['living-nonliving'],
+            lessonScores: { 'living-nonliving': 90 },
+            parentNote: 'يحب الأنشطة المصورة ويستجيب جيدًا للتشجيع الهادئ.',
+            dailyGoalMinutes: 15,
+            certTheme: 'gold'
+          },
+          profile_2: {
+            id: 'profile_2',
+            label: 'المسار الثاني',
+            avatar: '🦋',
+            stars: 24,
+            completedLessons: ['living-nonliving', 'plant-parts'],
+            lessonScores: { 'living-nonliving': 100, 'plant-parts': 85 },
+            parentNote: 'يفضّل القراءة الصوتية ويحتاج وقتًا إضافيًا في الأسئلة.',
+            dailyGoalMinutes: 20,
+            certTheme: 'blue'
+          }
+        },
+        messages: [
+          {
+            id: 'msg_1',
+            sender: 'parent',
+            senderName: 'ولي الأمر',
+            text: 'أهلًا أستاذة شهد، استمتعنا جدًا بدرس حي أم غير حي واللعبة التعليمية.',
+            time: 'اليوم - 10:15 ص'
+          },
+          {
+            id: 'msg_2',
+            sender: 'teacher',
+            senderName: 'أ. شهد إيهاب شحاته',
+            text: 'أهلًا بحضرتك! أحسنت يا بطل، يمكننا الآن الانتقال إلى درس أجزاء النبات والحواس الخمس.',
+            time: 'اليوم - 11:00 ص'
+          }
+        ]
+      };
+    }
+
+    let appState = loadState();
+    let currentLessonId = null;
+    let currentStep = 'explain'; // 'explain' | 'activity' | 'quiz' | 'cert'
+    let currentSlideIndex = 0;
+    let currentActivityType = 'match'; // 'match' | 'classify' | 'memory' | 'spot'
+    let quizIndex = 0;
+    let quizCorrectCount = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          a11y: { ...def.a11y, ...(parsed.a11y || {}) },
+          students: parsed.students || def.students,
+          messages: Array.isArray(parsed.messages) ? parsed.messages : def.messages
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function getActiveStudent() {
+      return appState.students[appState.activeStudentId] || Object.values(appState.students)[0];
+    }
+
+    /* =========================================================
+       4. Accessibility & Speech Helpers
+    ========================================================= */
+    function applyA11y() {
+      const { theme, fontScale, letterSpacing, dyslexicFont, autoRead } = appState.a11y;
+      document.body.setAttribute('data-theme', theme);
+      document.documentElement.style.setProperty('--font-scale', fontScale);
+      document.documentElement.style.setProperty('--letter-spacing', letterSpacing ? '1.8px' : '0px');
+      document.documentElement.style.setProperty(
+        '--font-main',
+        dyslexicFont
+          ? "'Comic Sans MS', 'Trebuchet MS', 'Tajawal', sans-serif"
+          : "'Cairo', 'Tajawal', 'Segoe UI', Tahoma, Arial, sans-serif"
+      );
+
+      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === theme);
+      });
+
+      const spacingBtn = document.getElementById('spacing-btn');
+      if (spacingBtn) spacingBtn.classList.toggle('active', letterSpacing);
+
+      const dysBtn = document.getElementById('dyslexic-btn');
+      if (dysBtn) dysBtn.classList.toggle('active', dyslexicFont);
+
+      const autoBtn = document.getElementById('auto-read-btn');
+      if (autoBtn) {
+        autoBtn.classList.toggle('active', autoRead);
+        autoBtn.textContent = autoRead ? '🔊 قراءة تلقائية: تشغيل' : '🔊 قراءة تلقائية: إيقاف';
+      }
+    }
+
+    function setTheme(theme) {
+      appState.a11y.theme = theme;
+      saveState();
+      applyA11y();
+      showToast('تم تغيير لون الخلفية');
+    }
+
+    function changeFontScale(delta) {
+      const next = Math.min(1.45, Math.max(0.85, +(appState.a11y.fontScale + delta).toFixed(2)));
+      appState.a11y.fontScale = next;
+      saveState();
+      applyA11y();
+    }
+
+    function toggleLetterSpacing() {
+      appState.a11y.letterSpacing = !appState.a11y.letterSpacing;
+      saveState();
+      applyA11y();
+    }
+
+    function toggleDyslexicFont() {
+      appState.a11y.dyslexicFont = !appState.a11y.dyslexicFont;
+      saveState();
+      applyA11y();
+    }
+
+    function toggleAutoRead() {
+      appState.a11y.autoRead = !appState.a11y.autoRead;
+      saveState();
+      applyA11y();
+      showToast(appState.a11y.autoRead ? 'تم تفعيل القراءة التلقائية' : 'تم إيقاف القراءة التلقائية');
+    }
+
+    function speakText(text) {
+      if (!text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ar-SA';
+        utter.rate = 0.92;
+        const bar = document.getElementById('speech-bar');
+        utter.onstart = () => { if (bar) bar.classList.add('visible'); };
+        utter.onend = () => { if (bar) bar.classList.remove('visible'); };
+        utter.onerror = () => { if (bar) bar.classList.remove('visible'); };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore speech synthesis errors
+      }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const bar = document.getElementById('speech-bar');
+      if (bar) bar.classList.remove('visible');
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = message;
+      box.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        box.classList.remove('show');
+      }, 2600);
+    }
+
+    /* =========================================================
+       5. Navigation & Role Switching
+    ========================================================= */
+    function renderStudentSwitcher() {
+      const sel = document.getElementById('global-student-select');
+      if (!sel) return;
+      sel.innerHTML = Object.values(appState.students)
+        .map((st) => `<option value="${st.id}" ${st.id === appState.activeStudentId ? 'selected' : ''}>${st.avatar} ${st.label}</option>`)
+        .join('');
+    }
+
+    function switchStudent(studentId) {
+      if (!appState.students[studentId]) return;
+      appState.activeStudentId = studentId;
+      currentLessonId = null;
+      saveState();
+      renderStudentSwitcher();
+      renderApp();
+      showToast(`تم التبديل إلى ${appState.students[studentId].label}`);
+    }
+
+    function switchRole(role) {
+      stopSpeech();
+      appState.role = role;
+      currentLessonId = null;
+      saveState();
+      document.querySelectorAll('.role-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-role') === role);
+      });
+      renderApp();
+    }
+
+    function renderApp() {
+      applyA11y();
+      renderStudentSwitcher();
+      document.querySelectorAll('.role-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-role') === appState.role);
+      });
+
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (appState.role === 'student') {
+        root.innerHTML = renderStudentView();
+        if (currentLessonId && currentStep === 'activity' && currentActivityType === 'match') {
+          setTimeout(drawMatchLines, 60);
+        }
+      } else if (appState.role === 'parent') {
+        root.innerHTML = renderParentView();
+      } else {
+        root.innerHTML = renderTeacherView();
+      }
+    }
+
+    /* =========================================================
+       6. Student View (أهلا بك يا بطل + كيف نتعلم)
+    ========================================================= */
+    function setStudentTab(tabName) {
+      stopSpeech();
+      appState.studentTab = tabName;
+      currentLessonId = null;
+      saveState();
+      renderApp();
+    }
+
+    function renderStudentView() {
+      const student = getActiveStudent();
+      const totalLessons = LESSONS_DATA.length;
+      const doneCount = student.completedLessons.filter((id) => LESSONS_DATA.some((l) => l.id === id)).length;
+      const pct = Math.round((doneCount / totalLessons) * 100);
+
+      let bodyHtml = '';
+      if (currentLessonId) {
+        bodyHtml = renderLessonWorkspace(student);
+      } else if (appState.studentTab === 'media') {
+        bodyHtml = renderVideosAndGamesTab();
+      } else {
+        bodyHtml = renderLessonsCatalog(student);
+      }
+
+      return `
+        <section class="student-hero">
+          <div>
+            <h2 class="hero-greeting">${student.avatar} أهلا بك يا بطل!</h2>
+            <p style="margin:0; color:var(--text-muted); font-size:1.02rem;">
+              مرحبًا بك في منصة <strong>كيف نتعلم</strong> — تعلّم بخطوات هادئة ومبسّطة عبر العروض التقديمية، الفيديوهات، والألعاب.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+            <div class="stars-pill">
+              <span>⭐</span>
+              <span>نجومي: <strong id="student-stars-count">${student.stars}</strong></span>
+            </div>
+            <button type="button" class="btn-speak" onclick="speakText('أهلا بك يا بطل في منصة كيف نتعلم! لديك ${student.stars} نجوم، وقد أكملت ${doneCount} من أصل ${totalLessons} دروس.')">
+              🔊 استمع للترحيب
+            </button>
+          </div>
+        </section>
+
+        <div class="student-nav-tabs" role="tablist" aria-label="أقسام الطالب">
+          <button type="button" class="student-nav-btn ${appState.studentTab === 'lessons' && !currentLessonId ? 'active' : ''}" onclick="setStudentTab('lessons')">
+            <span>📊</span><span>العروض التقديمية والأنشطة (${totalLessons})</span>
+          </button>
+          <button type="button" class="student-nav-btn ${appState.studentTab === 'media' && !currentLessonId ? 'active' : ''}" onclick="setStudentTab('media')">
+            <span>🎬</span><span>فيديوهات شرح وألعاب تعليمية</span>
+          </button>
+        </div>
+
+        <section class="progress-box">
+          <div class="progress-split">
+            <span>📈 تقدّمك في الدروس: ${doneCount} من ${totalLessons} دروس</span>
+            <span class="badge badge-primary">${pct}% مكتمل</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+        </section>
+
+        ${bodyHtml}
+      `;
+    }
+
+    function renderLessonsCatalog(student) {
+      return `
+        <div class="grid-2">
+          ${LESSONS_DATA.map((lesson) => {
+            const isDone = student.completedLessons.includes(lesson.id);
+            const score = student.lessonScores[lesson.id];
+            return `
+              <article class="lesson-card">
+                <div>
+                  <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px;">
+                    <div style="display:flex; align-items:center; gap:14px;">
+                      <div class="lesson-icon-box" aria-hidden="true">${lesson.icon}</div>
+                      <div>
+                        <span class="badge badge-primary" style="margin-bottom:6px;">${lesson.number} • عرض تقديمي</span>
+                        <h3 style="margin:0; font-size:1.3rem; font-weight:800;">${lesson.title}</h3>
+                      </div>
+                    </div>
+                    ${isDone
+                      ? `<span class="badge badge-success">✅ مكتمل${typeof score === 'number' ? ` (${score}%)` : ''}</span>`
+                      : `<span class="badge badge-warn">⏳ جديد</span>`
+                    }
+                  </div>
+                  <p style="margin:0; color:var(--text-muted); font-size:1rem;">${lesson.summary}</p>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:12px; border-top:1px solid var(--border-color);">
+                  <button type="button" class="btn-speak" onclick="speakText('${lesson.number}: ${lesson.title}. ${lesson.summary}')">
+                    🔊 استمع
+                  </button>
+                  <button type="button" class="btn btn-primary" onclick="openLesson('${lesson.id}')">
+                    <span>ابدأ العرض والنشاط</span>
+                    <span>←</span>
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderVideosAndGamesTab() {
+      return `
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div>
+              <h3 class="section-title" style="margin-bottom:6px;">🎬 فيديوهات الشرح والألعاب التعليمية</h3>
+              <p style="margin:0; color:var(--text-muted);">
+                اختر الدرس لمشاهدة فيديو الشرح أو فتح اللعبة التعليمية التفاعلية في نافذة جديدة.
+              </p>
+            </div>
+            <button type="button" class="btn-speak" onclick="speakText('تبويب فيديوهات الشرح والألعاب التعليمية. اختر الدرس لمشاهدة الفيديو أو اللعب.')">
+              🔊 استمع للتعليمات
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          ${LESSONS_DATA.map((lesson) => `
+            <article class="media-card">
+              <div style="display:flex; align-items:center; gap:14px;">
+                <div class="lesson-icon-box" aria-hidden="true">${lesson.icon}</div>
+                <div>
+                  <span class="badge badge-primary">${lesson.number}</span>
+                  <h3 style="margin:6px 0 0; font-size:1.25rem; font-weight:800;">${lesson.title}</h3>
+                </div>
+              </div>
+
+              <p style="margin:0; color:var(--text-muted); font-size:0.98rem;">${lesson.summary}</p>
+
+              <div class="media-actions">
+                <a href="${lesson.videoUrl}" target="_blank" rel="noopener noreferrer" class="btn-video-link">
+                  <span>▶️</span>
+                  <span>${lesson.videoLabel}</span>
+                </a>
+                <a href="${lesson.gameUrl}" target="_blank" rel="noopener noreferrer" class="btn-game-link">
+                  <span>🎮</span>
+                  <span>${lesson.gameLabel}</span>
+                </a>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openLesson(lessonId) {
+      stopSpeech();
+      currentLessonId = lessonId;
+      currentStep = 'explain';
+      currentSlideIndex = 0;
+      currentActivityType = 'match';
+      quizIndex = 0;
+      quizCorrectCount = 0;
+      renderApp();
+      const lesson = LESSONS_DATA.find((l) => l.id === lessonId);
+      if (lesson && appState.a11y.autoRead) {
+        speakText(`${lesson.title}. ${lesson.slides[0].text}`);
+      }
+    }
+
+    function setLessonStep(step) {
+      stopSpeech();
+      currentStep = step;
+      quizIndex = 0;
+      quizCorrectCount = 0;
+      renderApp();
+    }
+
+    function changeSlide(delta) {
+      const lesson = LESSONS_DATA.find((l) => l.id === currentLessonId);
+      if (!lesson) return;
+      const next = currentSlideIndex + delta;
+      if (next < 0 || next >= lesson.slides.length) return;
+      currentSlideIndex = next;
+      renderApp();
+      if (appState.a11y.autoRead) {
+        speakText(`${lesson.slides[currentSlideIndex].title}. ${lesson.slides[currentSlideIndex].text}`);
+      }
+    }
+
+    function renderLessonWorkspace(student) {
+      const lesson = LESSONS_DATA.find((l) => l.id === currentLessonId);
+      if (!lesson) return renderLessonsCatalog(student);
+
+      const isCompleted = student.completedLessons.includes(lesson.id);
+
+      return `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;">
+          <button type="button" class="btn btn-soft" onclick="currentLessonId=null; renderApp();">
+            <span>→</span><span>العودة إلى الدروس</span>
+          </button>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="badge badge-primary">${lesson.number}: ${lesson.title}</span>
+            ${isCompleted ? `<span class="badge badge-success">✅ مكتمل</span>` : ''}
+          </div>
+        </div>
+
+        <div class="lesson-stepper" role="tablist" aria-label="خطوات الدرس">
+          <button type="button" class="step-pill ${currentStep === 'explain' ? 'active' : ''}" onclick="setLessonStep('explain')">
+            <span>📊</span><span>1. العرض التقديمي</span>
+          </button>
+          <button type="button" class="step-pill ${currentStep === 'activity' ? 'active' : ''}" onclick="setLessonStep('activity')">
+            <span>🧩</span><span>2. نشاط تفاعلي</span>
+          </button>
+          <button type="button" class="step-pill ${currentStep === 'quiz' ? 'active' : ''}" onclick="setLessonStep('quiz')">
+            <span>✏️</span><span>3. اختبار قصير</span>
+          </button>
+          <button type="button" class="step-pill ${currentStep === 'cert' ? 'active' : ''} ${isCompleted ? 'done' : ''}" onclick="setLessonStep('cert')">
+            <span>🏅</span><span>4. شهادة الإنجاز</span>
+          </button>
+        </div>
+
+        ${currentStep === 'explain' ? renderExplainStep(lesson) : ''}
+        ${currentStep === 'activity' ? renderActivityStep(lesson) : ''}
+        ${currentStep === 'quiz' ? renderQuizStep(lesson) : ''}
+        ${currentStep === 'cert' ? renderCertificateStep(student, lesson) : ''}
+      `;
+    }
+
+    function renderExplainStep(lesson) {
+      const slide = lesson.slides[currentSlideIndex] || lesson.slides[0];
+      const total = lesson.slides.length;
+
+      return `
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px;">
+            <span class="badge badge-primary">شريحة ${currentSlideIndex + 1} من ${total}</span>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <a href="${lesson.videoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
+                ▶️ ${lesson.videoLabel}
+              </a>
+              <a href="${lesson.gameUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
+                🎮 ${lesson.gameLabel}
+              </a>
+            </div>
+          </div>
+
+          <div class="explain-stage">
+            <div class="explain-text-box">
+              <h3>${slide.title}</h3>
+              <p>${slide.text}</p>
+              <button type="button" class="btn-speak" onclick="speakText('${slide.title}. ${slide.text}')">
+                🔊 اقرأ الشريحة بصوت واضح
+              </button>
+            </div>
+
+            <div class="visual-demo-box">
+              <div style="font-size:3.5rem;" aria-hidden="true">${slide.visualIcon}</div>
+              <div class="demo-caption">${slide.caption}</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:24px; padding-top:16px; border-top:1px solid var(--border-color);">
+            <button type="button" class="btn btn-soft" onclick="changeSlide(-1)" ${currentSlideIndex === 0 ? 'disabled' : ''}>
+              <span>الشريحة السابقة</span>
+            </button>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              ${currentSlideIndex < total - 1
+                ? `<button type="button" class="btn btn-primary" onclick="changeSlide(1)"><span>الشريحة التالية</span><span>←</span></button>`
+                : `<button type="button" class="btn btn-accent" onclick="setLessonStep('activity')"><span>انتقل إلى النشاط التفاعلي</span><span>←</span></button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       7. Interactive Activities (4 Games per Lesson)
+    ========================================================= */
+    let selectedMatchLeft = null;
+    let matchedPairIds = [];
+    let selectedClassifyItem = null;
+    let classifiedMap = {};
+    let memoryCards = [];
+    let flippedIndices = [];
+    let matchedMemoryIds = [];
+    let memoryLock = false;
+    let spotSelectedId = null;
+
+    function switchActivityType(type) {
+      stopSpeech();
+      currentActivityType = type;
+      selectedMatchLeft = null;
+      matchedPairIds = [];
+      selectedClassifyItem = null;
+      classifiedMap = {};
+      spotSelectedId = null;
+      if (type === 'memory') {
+        initMemoryGame();
+      }
+      renderApp();
+    }
+
+    function awardStars(amount, reasonText) {
+      const student = getActiveStudent();
+      student.stars += amount;
+      saveState();
+      const starsEl = document.getElementById('student-stars-count');
+      if (starsEl) starsEl.textContent = student.stars;
+      showToast(`+${amount} نجوم! ${reasonText || ''}`);
+    }
+
+    function renderActivityStep(lesson) {
+      return `
+        <div class="card">
+          <div class="activity-tabs" role="tablist" aria-label="أنواع الأنشطة">
+            <button type="button" class="sub-tab-btn ${currentActivityType === 'match' ? 'active' : ''}" onclick="switchActivityType('match')">
+              🔗 لعبة التوصيل
+            </button>
+            <button type="button" class="sub-tab-btn ${currentActivityType === 'classify' ? 'active' : ''}" onclick="switchActivityType('classify')">
+              📦 لعبة التصنيف
+            </button>
+            <button type="button" class="sub-tab-btn ${currentActivityType === 'memory' ? 'active' : ''}" onclick="switchActivityType('memory')">
+              🃏 لعبة الذاكرة
+            </button>
+            <button type="button" class="sub-tab-btn ${currentActivityType === 'spot' ? 'active' : ''}" onclick="switchActivityType('spot')">
+              🎯 اختر الإجابة
+            </button>
+          </div>
+
+          ${currentActivityType === 'match' ? renderMatchingGame(lesson) : ''}
+          ${currentActivityType === 'classify' ? renderClassifyGame(lesson) : ''}
+          ${currentActivityType === 'memory' ? renderMemoryGame() : ''}
+          ${currentActivityType === 'spot' ? renderSpotGame(lesson) : ''}
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:24px; padding-top:16px; border-top:1px solid var(--border-color);">
+            <button type="button" class="btn btn-soft" onclick="setLessonStep('explain')">
+              <span>→</span><span>العودة للعرض التقديمي</span>
+            </button>
+            <button type="button" class="btn btn-primary" onclick="setLessonStep('quiz')">
+              <span>انتقل إلى الاختبار القصير</span><span>←</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMatchingGame(lesson) {
+      const pairs = lesson.matchingPairs;
+      const allMatched = matchedPairIds.length === pairs.length;
+      return `
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <h3 class="section-title" style="margin:0;">صل كل عنصر بما يناسبه:</h3>
+            <button type="button" class="btn-speak" onclick="speakText('صل كل عنصر في العمود الأول بما يناسبه في العمود الثاني.')">
+              🔊 استمع
+            </button>
+          </div>
+
+          <div class="matching-wrapper" id="matching-wrapper">
+            <svg class="match-svg-lines" id="match-svg-lines"></svg>
+            <div class="matching-col">
+              ${pairs.map((p) => {
+                const isMatched = matchedPairIds.includes(p.id);
+                const isSel = selectedMatchLeft === p.id;
+                return `
+                  <button type="button" id="match-left-${p.id}"
+                    class="match-card ${isMatched ? 'matched' : ''} ${isSel ? 'selected' : ''}"
+                    ${isMatched ? 'disabled' : ''}
+                    onclick="selectMatchLeft('${p.id}')">
+                    <span>${p.left}</span>
+                    <span>${isMatched ? '✅' : '○'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="matching-col">
+              ${pairs.map((p) => {
+                const isMatched = matchedPairIds.includes(p.id);
+                return `
+                  <button type="button" id="match-right-${p.id}"
+                    class="match-card ${isMatched ? 'matched' : ''}"
+                    ${isMatched ? 'disabled' : ''}
+                    onclick="selectMatchRight('${p.id}')">
+                    <span>${p.right}</span>
+                    <span>${isMatched ? '✅' : '←'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${allMatched
+            ? `<div class="feedback-banner feedback-success">
+                 <span>🎉 أحسنت يا بطل! أتممت التوصيل بنجاح.</span>
+                 <button type="button" class="btn btn-soft btn-sm" onclick="switchActivityType('match')">إعادة اللعب</button>
+               </div>`
+            : `<div id="match-feedback"></div>`
+          }
+        </div>
+      `;
+    }
+
+    function selectMatchLeft(id) {
+      selectedMatchLeft = id;
+      renderApp();
+    }
+
+    function selectMatchRight(rightId) {
+      const fb = document.getElementById('match-feedback');
+      if (!selectedMatchLeft) {
+        if (fb) fb.innerHTML = `<div class="feedback-banner feedback-gentle">اختر عنصرًا من العمود الأول أولًا.</div>`;
+        return;
+      }
+      if (selectedMatchLeft === rightId) {
+        if (!matchedPairIds.includes(rightId)) {
+          matchedPairIds.push(rightId);
+          awardStars(2, 'توصيل صحيح');
+        }
+        selectedMatchLeft = null;
+        renderApp();
+      } else {
+        selectedMatchLeft = null;
+        renderApp();
+        const fbAfter = document.getElementById('match-feedback');
+        if (fbAfter) fbAfter.innerHTML = `<div class="feedback-banner feedback-gentle">محاولة طيبة! جرّب ربطه بالوصف الأنسب له.</div>`;
+      }
+    }
+
+    function drawMatchLines() {
+      const svg = document.getElementById('match-svg-lines');
+      const wrap = document.getElementById('matching-wrapper');
+      if (!svg || !wrap) return;
+      const wRect = wrap.getBoundingClientRect();
+      svg.innerHTML = '';
+      matchedPairIds.forEach((id) => {
+        const lEl = document.getElementById(`match-left-${id}`);
+        const rEl = document.getElementById(`match-right-${id}`);
+        if (!lEl || !rEl) return;
+        const lRect = lEl.getBoundingClientRect();
+        const rRect = rEl.getBoundingClientRect();
+        const x1 = lRect.left - wRect.left;
+        const y1 = lRect.top - wRect.top + lRect.height / 2;
+        const x2 = rRect.right - wRect.left;
+        const y2 = rRect.top - wRect.top + rRect.height / 2;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+        line.setAttribute('stroke', '#2F855A');
+        line.setAttribute('stroke-width', '4');
+        line.setAttribute('stroke-linecap', 'round');
+        svg.appendChild(line);
+      });
+    }
+
+    function renderClassifyGame(lesson) {
+      const { prompt, zones, items } = lesson.classify;
+      const unplaced = items.filter((it) => !classifiedMap[it.id]);
+      const allDone = unplaced.length === 0;
+
+      return `
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <h3 class="section-title" style="margin:0;">${prompt}</h3>
+            <button type="button" class="btn-speak" onclick="speakText('${prompt}')">🔊 استمع</button>
+          </div>
+
+          <div class="dnd-bank">
+            ${unplaced.length > 0
+              ? unplaced.map((it) => `
+                  <button type="button"
+                    draggable="true"
+                    ondragstart="onItemDragStart(event, '${it.id}')"
+                    class="drag-pill ${selectedClassifyItem === it.id ? 'selected-pill' : ''}"
+                    onclick="selectClassifyItem('${it.id}')">
+                    ${it.label}
+                  </button>
+                `).join('')
+              : `<span style="color:var(--success); font-weight:800;">✅ تم تصنيف جميع البطاقات بنجاح!</span>`
+            }
+          </div>
+
+          <div class="drop-zones-grid">
+            ${zones.map((z) => {
+              const placedHere = items.filter((it) => classifiedMap[it.id] === z.id);
+              return `
+                <div class="drop-zone"
+                  ondragover="event.preventDefault(); this.classList.add('hover-zone');"
+                  ondragleave="this.classList.remove('hover-zone');"
+                  ondrop="onZoneDrop(event, '${z.id}'); this.classList.remove('hover-zone');"
+                  onclick="placeSelectedInZone('${z.id}')">
+                  <div class="drop-zone-title">${z.title}</div>
+                  <div class="dropped-items-list">
+                    ${placedHere.map((it) => `<span class="dropped-chip">✅ ${it.label}</span>`).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div id="classify-feedback"></div>
+          ${allDone ? `<div style="margin-top:14px;"><button type="button" class="btn btn-soft btn-sm" onclick="switchActivityType('classify')">إعادة التصنيف</button></div>` : ''}
+        </div>
+      `;
+    }
+
+    function selectClassifyItem(id) {
+      selectedClassifyItem = selectedClassifyItem === id ? null : id;
+      renderApp();
+    }
+
+    function onItemDragStart(ev, itemId) {
+      ev.dataTransfer.setData('text/plain', itemId);
+    }
+
+    function onZoneDrop(ev, zoneId) {
+      ev.preventDefault();
+      const itemId = ev.dataTransfer.getData('text/plain');
+      if (itemId) handleClassifyAttempt(itemId, zoneId);
+    }
+
+    function placeSelectedInZone(zoneId) {
+      if (!selectedClassifyItem) return;
+      handleClassifyAttempt(selectedClassifyItem, zoneId);
+    }
+
+    function handleClassifyAttempt(itemId, zoneId) {
+      const lesson = LESSONS_DATA.find((l) => l.id === currentLessonId);
+      if (!lesson) return;
+      const item = lesson.classify.items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      const fb = document.getElementById('classify-feedback');
+      if (item.zone === zoneId) {
+        classifiedMap[itemId] = zoneId;
+        selectedClassifyItem = null;
+        awardStars(2, 'تصنيف صحيح');
+        renderApp();
+      } else {
+        selectedClassifyItem = null;
+        renderApp();
+        const fbAfter = document.getElementById('classify-feedback');
+        if (fbAfter) {
+          fbAfter.innerHTML = `<div class="feedback-banner feedback-gentle">جرّب الصندوق الآخر لبطاقة "${item.label}".</div>`;
+        } else if (fb) {
+          fb.innerHTML = `<div class="feedback-banner feedback-gentle">جرّب الصندوق الآخر.</div>`;
+        }
+      }
+    }
+
+    function initMemoryGame() {
+      const lesson = LESSONS_DATA.find((l) => l.id === currentLessonId) || LESSONS_DATA[0];
+      const base = lesson.matchingPairs.slice(0, 3);
+      const deck = [];
+      base.forEach((p, idx) => {
+        deck.push({ uid: `${p.id}_a_${idx}`, pairId: p.id, text: p.left });
+        deck.push({ uid: `${p.id}_b_${idx}`, pairId: p.id, text: p.right });
+      });
+      memoryCards = deck.sort(() => Math.random() - 0.5);
+      flippedIndices = [];
+      matchedMemoryIds = [];
+      memoryLock = false;
+    }
+
+    function renderMemoryGame() {
+      if (!memoryCards.length) initMemoryGame();
+      const allMatched = matchedMemoryIds.length === memoryCards.length / 2;
+
+      return `
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <h3 class="section-title" style="margin:0;">اقلب بطاقتين لتطابق العنصر مع وظيفته أو صفته:</h3>
+            <button type="button" class="btn btn-soft btn-sm" onclick="initMemoryGame(); renderApp();">🔄 خلط البطاقات</button>
+          </div>
+
+          <div class="memory-grid">
+            ${memoryCards.map((card, i) => {
+              const isMatched = matchedMemoryIds.includes(card.pairId);
+              const isFlipped = isMatched || flippedIndices.includes(i);
+              return `
+                <button type="button"
+                  class="memory-card ${isFlipped ? 'flipped' : ''} ${isMatched ? 'matched' : ''}"
+                  ${isMatched ? 'disabled' : ''}
+                  onclick="flipMemoryCard(${i})">
+                  ${isFlipped ? card.text : '❓'}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${allMatched ? `<div class="feedback-banner feedback-success"><span>🌟 رائع يا بطل! أتممت لعبة الذاكرة بنجاح.</span></div>` : ''}
+        </div>
+      `;
+    }
+
+    function flipMemoryCard(index) {
+      if (memoryLock || flippedIndices.includes(index)) return;
+      flippedIndices.push(index);
+      renderApp();
+
+      if (flippedIndices.length === 2) {
+        memoryLock = true;
+        const [firstIdx, secondIdx] = flippedIndices;
+        const c1 = memoryCards[firstIdx];
+        const c2 = memoryCards[secondIdx];
+
+        if (c1.pairId === c2.pairId) {
+          matchedMemoryIds.push(c1.pairId);
+          flippedIndices = [];
+          memoryLock = false;
+          awardStars(2, 'تطابق صحيح');
+          renderApp();
+        } else {
+          setTimeout(() => {
+            flippedIndices = [];
+            memoryLock = false;
+            renderApp();
+          }, 850);
+        }
+      }
+    }
+
+    function renderSpotGame(lesson) {
+      const { prompt, options } = lesson.spot;
+      return `
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <h3 class="section-title" style="margin:0;">${prompt}</h3>
+            <button type="button" class="btn-speak" onclick="speakText('${prompt}')">🔊 استمع</button>
+          </div>
+
+          <div class="spot-grid">
+            ${options.map((opt) => {
+              let cls = '';
+              if (spotSelectedId === opt.id) {
+                cls = opt.correct ? 'spot-correct' : 'spot-try';
+              }
+              return `
+                <button type="button" class="spot-btn ${cls}" onclick="pickSpotOption('${opt.id}', ${opt.correct})">
+                  <span style="font-size:2rem;" aria-hidden="true">${opt.icon}</span>
+                  <span>${opt.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div id="spot-feedback"></div>
+        </div>
+      `;
+    }
+
+    function pickSpotOption(id, isCorrect) {
+      spotSelectedId = id;
+      if (isCorrect) {
+        awardStars(3, 'اختيار صحيح');
+      }
+      renderApp();
+      const fb = document.getElementById('spot-feedback');
+      if (fb) {
+        fb.innerHTML = isCorrect
+          ? `<div class="feedback-banner feedback-success"><span>🎉 ممتاز يا بطل! إجابة صحيحة.</span></div>`
+          : `<div class="feedback-banner feedback-gentle"><span>💡 جرّب اختيار بطاقة أخرى تناسب السؤال.</span></div>`;
+      }
+    }
+
+    /* =========================================================
+       8. Short Quiz & Certificate
+    ========================================================= */
+    function renderQuizStep(lesson) {
+      const questions = lesson.quiz;
+      if (quizIndex >= questions.length) {
+        const pct = Math.round((quizCorrectCount / questions.length) * 100);
+        const student = getActiveStudent();
+        if (!student.completedLessons.includes(lesson.id)) {
+          student.completedLessons.push(lesson.id);
+        }
+        student.lessonScores[lesson.id] = pct;
+        saveState();
+
+        return `
+          <div class="card" style="text-align:center;">
+            <div style="font-size:3.2rem; margin-bottom:10px;">🏆</div>
+            <h3 style="margin:0 0 10px; font-size:1.5rem;">أحسنت يا بطل! أنهيت اختبار ${lesson.title}</h3>
+            <p style="font-size:1.1rem; color:var(--text-muted);">نتيجتك: <strong>${quizCorrectCount} من ${questions.length}</strong> (${pct}%)</p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:20px;">
+              <button type="button" class="btn btn-primary" onclick="setLessonStep('cert')">🏅 عرض شهادة الإنجاز</button>
+              <button type="button" class="btn btn-soft" onclick="quizIndex=0; quizCorrectCount=0; renderApp();">🔄 إعادة الاختبار</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const qObj = questions[quizIndex];
+      return `
+        <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+            <span class="badge badge-primary">سؤال ${quizIndex + 1} من ${questions.length}</span>
+            <button type="button" class="btn-speak" onclick="speakText('${qObj.q}')">🔊 استمع للسؤال</button>
+          </div>
+
+          <h3 style="margin:0 0 14px; font-size:1.25rem;">${qObj.q}</h3>
+
+          <div class="quiz-options">
+            ${qObj.options.map((opt, idx) => `
+              <button type="button" class="quiz-option-btn" onclick="answerQuiz(${idx}, ${qObj.correctIndex}, '${qObj.hint.replace(/'/g, "\\'")}')">
+                <span>${opt}</span>
+                <span>○</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="quiz-feedback"></div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(chosenIdx, correctIdx, hint) {
+      const fb = document.getElementById('quiz-feedback');
+      if (chosenIdx === correctIdx) {
+        quizCorrectCount += 1;
+        awardStars(3, 'إجابة صحيحة في الاختبار');
+        if (fb) {
+          fb.innerHTML = `
+            <div class="feedback-banner feedback-success">
+              <span>✅ إجابة رائعة وصحيحة يا بطل!</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="quizIndex += 1; renderApp();">السؤال التالي ←</button>
+            </div>
+          `;
+        }
+      } else if (fb) {
+        fb.innerHTML = `
+          <div class="feedback-banner feedback-gentle">
+            <span>💡 تلميح: ${hint}</span>
+            <button type="button" class="btn btn-soft btn-sm" onclick="quizIndex += 1; renderApp();">تخطي للسؤال التالي</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderCertificateStep(student, lesson) {
+      const themeClass = student.certTheme === 'blue' ? 'cert-blue' : (student.certTheme === 'green' ? 'cert-green' : '');
+      return `
+        <div>
+          <div id="printable-certificate" class="certificate-frame ${themeClass}">
+            <div style="font-size:2.8rem;">🏅🌟🏅</div>
+            <h2 style="margin:10px 0 6px; font-size:1.8rem; font-weight:800;">شهادة تقدير وإنجاز</h2>
+            <p style="margin:0 0 18px; color:#5C6175; font-weight:700;">منصة كيف نتعلم التعليمية</p>
+            <p style="font-size:1.15rem; margin:0 0 10px;">تُمنح هذه الشهادة للبطل المتميز:</p>
+            <div style="font-size:1.75rem; font-weight:800; color:#257885; margin:8px 0 14px;">${student.avatar} بطل منصة كيف نتعلم</div>
+            <p style="font-size:1.1rem; margin:0 0 18px;">
+              وذلك لإتمام <strong>${lesson.number}: ${lesson.title}</strong> والأنشطة التعليمية المصاحبة له بنجاح.
+            </p>
+            <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:12px; margin-top:20px; padding-top:16px; border-top:1px dashed #C89B3C; font-weight:700;">
+              <span>⭐ إجمالي النجوم: ${student.stars}</span>
+              <span>👩‍🏫 إشراف: أ. شهد إيهاب شحاته</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:16px;">
+            <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ طباعة الشهادة</button>
+            <button type="button" class="btn btn-soft" onclick="currentLessonId=null; renderApp();">العودة إلى قائمة الدروس</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       9. Parent View (ولي الأمر)
+    ========================================================= */
+    function renderParentView() {
+      const student = getActiveStudent();
+      const totalLessons = LESSONS_DATA.length;
+      const doneCount = student.completedLessons.filter((id) => LESSONS_DATA.some((l) => l.id === id)).length;
+
+      return `
+        <div class="card">
+          <h2 class="section-title">👨‍👩‍👧 متابعة ولي الأمر — ${student.avatar} ${student.label}</h2>
+          <p style="margin:0; color:var(--text-muted);">متابعة التقدّم الدراسي والتواصل مع المعلمين وضبط إعدادات التعلّم في منصة كيف نتعلم.</p>
+        </div>
+
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab-btn ${appState.parentSubTab === 'progress' ? 'active' : ''}" onclick="appState.parentSubTab='progress'; renderApp();">
+            📊 تقرير التقدّم
+          </button>
+          <button type="button" class="sub-tab-btn ${appState.parentSubTab === 'messages' ? 'active' : ''}" onclick="appState.parentSubTab='messages'; renderApp();">
+            💬 رسائل المعلمين
+          </button>
+          <button type="button" class="sub-tab-btn ${appState.parentSubTab === 'settings' ? 'active' : ''}" onclick="appState.parentSubTab='settings'; renderApp();">
+            ⚙️ إعدادات التعلم
+          </button>
+        </div>
+
+        ${appState.parentSubTab === 'progress' ? `
+          <div class="grid-3" style="margin-bottom:20px;">
+            <div class="card-soft">
+              <div style="font-size:0.9rem; color:var(--text-muted);">الدروس المكتملة</div>
+              <div style="font-size:1.7rem; font-weight:800;">${doneCount} / ${totalLessons}</div>
+            </div>
+            <div class="card-soft">
+              <div style="font-size:0.9rem; color:var(--text-muted);">النجوم المكتسبة</div>
+              <div style="font-size:1.7rem; font-weight:800;">⭐ ${student.stars}</div>
+            </div>
+            <div class="card-soft">
+              <div style="font-size:0.9rem; color:var(--text-muted);">الهدف اليومي</div>
+              <div style="font-size:1.7rem; font-weight:800;">${student.dailyGoalMinutes} دقيقة</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">تفاصيل الدروس</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الدرس</th>
+                  <th>الحالة</th>
+                  <th>درجة الاختبار</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${LESSONS_DATA.map((l) => {
+                  const done = student.completedLessons.includes(l.id);
+                  const sc = student.lessonScores[l.id];
+                  return `
+                    <tr>
+                      <td><strong>${l.number}: ${l.title}</strong></td>
+                      <td>${done ? '<span class="badge badge-success">مكتمل</span>' : '<span class="badge badge-warn">قيد المتابعة</span>'}</td>
+                      <td>${typeof sc === 'number' ? sc + '%' : '—'}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        ` : ''}
+
+        ${appState.parentSubTab === 'messages' ? renderMessagesBox('parent', 'ولي الأمر') : ''}
+
+        ${appState.parentSubTab === 'settings' ? `
+          <div class="card">
+            <h3 class="section-title">تحديث إعدادات وملاحظات ${student.label}</h3>
+            <div class="form-group">
+              <label class="form-label" for="parent-goal-input">الهدف اليومي للتعلم (بالدقائق)</label>
+              <input id="parent-goal-input" type="number" class="form-control" min="5" max="120" value="${student.dailyGoalMinutes}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="parent-note-input">ملاحظات للمعلمين</label>
+              <textarea id="parent-note-input" class="form-control">${student.parentNote || ''}</textarea>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="saveParentSettings()">حفظ الإعدادات</button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function saveParentSettings() {
+      const student = getActiveStudent();
+      const goalEl = document.getElementById('parent-goal-input');
+      const noteEl = document.getElementById('parent-note-input');
+      if (goalEl) student.dailyGoalMinutes = Math.max(5, parseInt(goalEl.value, 10) || 15);
+      if (noteEl) student.parentNote = noteEl.value.trim();
+      saveState();
+      showToast('تم حفظ الإعدادات بنجاح');
+      renderApp();
+    }
+
+    /* =========================================================
+       10. Teacher & Supervisors View (المعلمون والمشرفون)
+    ========================================================= */
+    function renderTeacherView() {
+      const activeStaff = STAFF_MEMBERS.find((s) => s.id === appState.activeStaffId);
+
+      if (!activeStaff) {
+        return `
+          <div class="card staff-login-box">
+            <h2 class="section-title">👩‍🏫 المعلمون والمشرفون — تسجيل الدخول</h2>
+            <p style="color:var(--text-muted); margin-top:0;">
+              اختر اسم الأستاذ أو الدكتور وأدخل كلمة السر الخاصة به للدخول إلى لوحة المتابعة والإشراف:
+            </p>
+
+            <div class="form-group">
+              <label class="form-label" for="staff-select">اختر العضو (أستاذ دكتور / أستاذ مساعد / دكتور / معلم)</label>
+              <select id="staff-select" class="form-control">
+                ${STAFF_MEMBERS.map((m) => `
+                  <option value="${m.id}">${m.name} — ${m.roleTitle}</option>
+                `).join('')}
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="staff-password">كلمة السر</label>
+              <input id="staff-password" type="password" class="form-control" placeholder="أدخل كلمة السر الخاصة بك" />
+            </div>
+
+            <div id="staff-login-error"></div>
+
+            <button type="button" class="btn btn-primary" onclick="loginStaff()">
+              <span>دخول إلى لوحة المعلمين والمشرفين</span>
+            </button>
+
+            <hr style="border:none; border-top:1px solid var(--border-color); margin:24px 0;" />
+
+            <h3 style="margin:0 0 12px; font-size:1.1rem;">قائمة أعضاء هيئة الإشراف والتعليم وكلمات السر المخصصة:</h3>
+            <div class="grid-2">
+              ${STAFF_MEMBERS.map((m) => `
+                <div class="staff-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <strong>${m.name}</strong>
+                    <span class="staff-role-pill">${m.roleTitle}</span>
+                  </div>
+                  <div style="font-size:0.88rem; color:var(--text-muted);">${m.specialty}</div>
+                  <div style="font-size:0.88rem; font-weight:700;">🔑 كلمة السر: <code>${m.password}</code></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const student = getActiveStudent();
+      const totalLessons = LESSONS_DATA.length;
+      const doneCount = student.completedLessons.filter((id) => LESSONS_DATA.some((l) => l.id === id)).length;
+
+      return `
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <span class="badge badge-primary" style="margin-bottom:6px;">${activeStaff.roleTitle}</span>
+            <h2 class="section-title" style="margin:0;">المعلمون والمشرفون — ${activeStaff.name}</h2>
+            <p style="margin:4px 0 0; color:var(--text-muted);">${activeStaff.specialty}</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="logoutStaff()">تسجيل الخروج</button>
+        </div>
+
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab-btn ${appState.staffSubTab === 'overview' ? 'active' : ''}" onclick="appState.staffSubTab='overview'; renderApp();">
+            📊 متابعة التقدّم
+          </button>
+          <button type="button" class="sub-tab-btn ${appState.staffSubTab === 'staff_dir' ? 'active' : ''}" onclick="appState.staffSubTab='staff_dir'; renderApp();">
+            👥 فريق المعلمين والمشرفين
+          </button>
+          <button type="button" class="sub-tab-btn ${appState.staffSubTab === 'messages' ? 'active' : ''}" onclick="appState.staffSubTab='messages'; renderApp();">
+            💬 رسائل أولياء الأمور
+          </button>
+        </div>
+
+        ${appState.staffSubTab === 'overview' ? `
+          <div class="card">
+            <h3 class="section-title">تقدّم ${student.avatar} ${student.label}</h3>
+            <p style="margin:0 0 12px;">الدروس المكتملة: <strong>${doneCount} من ${totalLessons}</strong> | النجوم: <strong>⭐ ${student.stars}</strong></p>
+            <p style="margin:0 0 16px; color:var(--text-muted);">ملاحظة ولي الأمر: ${student.parentNote || 'لا توجد ملاحظات'}</p>
+            <button type="button" class="btn btn-accent" onclick="awardStars(5, 'تشجيع للبطل'); renderApp();">
+              ⭐ منح 5 نجوم تشجيعية
+            </button>
+          </div>
+        ` : ''}
+
+        ${appState.staffSubTab === 'staff_dir' ? `
+          <div class="card">
+            <h3 class="section-title">المعلمون والمشرفون</h3>
+            <div class="grid-2">
+              ${STAFF_MEMBERS.map((m) => `
+                <div class="staff-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                    <strong>${m.name}</strong>
+                    <span class="staff-role-pill">${m.roleTitle}</span>
+                  </div>
+                  <div style="font-size:0.9rem; color:var(--text-muted);">${m.specialty}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${appState.staffSubTab === 'messages' ? renderMessagesBox('teacher', activeStaff.name) : ''}
+      `;
+    }
+
+    function loginStaff() {
+      const sel = document.getElementById('staff-select');
+      const passEl = document.getElementById('staff-password');
+      const errEl = document.getElementById('staff-login-error');
+      if (!sel || !passEl) return;
+
+      const member = STAFF_MEMBERS.find((m) => m.id === sel.value);
+      const enteredPass = passEl.value.trim();
+
+      if (member && member.password === enteredPass) {
+        appState.activeStaffId = member.id;
+        saveState();
+        showToast(`مرحبًا ${member.name}`);
+        renderApp();
+      } else if (errEl) {
+        errEl.innerHTML = `<div class="feedback-banner feedback-gentle" style="margin-bottom:14px;">كلمة السر غير صحيحة لهذا الحساب. راجع كلمة السر الموضحة في القائمة.</div>`;
+      }
+    }
+
+    function logoutStaff() {
+      appState.activeStaffId = null;
+      saveState();
+      renderApp();
+    }
+
+    /* =========================================================
+       11. Shared Messages Thread
+    ========================================================= */
+    function renderMessagesBox(senderRole, senderLabel) {
+      return `
+        <div class="card">
+          <h3 class="section-title">💬 سجل التواصل</h3>
+          <div class="message-thread">
+            ${appState.messages.map((m) => `
+              <div class="msg-bubble ${m.sender === 'parent' ? 'msg-parent' : 'msg-teacher'}">
+                <div style="font-size:0.82rem; font-weight:800; margin-bottom:4px;">${m.senderName} • <span style="font-weight:400; color:var(--text-muted);">${m.time}</span></div>
+                <div>${m.text}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="form-group" style="margin-bottom:10px;">
+            <label class="form-label" for="chat-input">اكتب رسالة جديدة (${senderLabel})</label>
+            <textarea id="chat-input" class="form-control" placeholder="اكتب رسالتك هنا..."></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="sendChatMessage('${senderRole}', '${senderLabel.replace(/'/g, "\\'")}')">
+            إرسال الرسالة
+          </button>
+        </div>
+      `;
+    }
+
+    function sendChatMessage(senderRole, senderLabel) {
+      const input = document.getElementById('chat-input');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const nowTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      appState.messages.push({
+        id: 'msg_' + Date.now(),
+        sender: senderRole,
+        senderName: senderLabel,
+        text,
+        time: 'اليوم - ' + nowTime
+      });
+      saveState();
+      showToast('تم إرسال الرسالة');
+      renderApp();
+    }
+
+    // Initialize Application
+    renderApp();
+  </script>
+</body>
+</html>
